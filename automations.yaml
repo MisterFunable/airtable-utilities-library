@@ -1,0 +1,53 @@
+automations:
+- name: 'Example: Sync Projects to Tasks'
+  purpose: Automatically create tasks when a project is created
+  status: active
+  trigger:
+    type: record_created
+    table: Projects
+    conditions: When Status is set to Active
+  actions:
+  - type: create_record
+    table: Tasks
+    description: Create a default task for the new project
+    fields:
+    - Name
+    - Project
+    - Status
+    - Assignee
+  - type: send_notification
+    description: Notify project manager
+    fields:
+    - Email
+  tables_used:
+  - Projects
+  - Tasks
+  - Users
+  interfaces_used:
+  - Project Dashboard
+  - Task Board
+  dependencies:
+  - User must be assigned
+  - Status field populated
+  notes: This automation runs every time a new project is created
+- name: 'Example: Update Status on Completion'
+  purpose: Update project status when all tasks are completed
+  status: active
+  trigger:
+    type: record_updated
+    table: Tasks
+    conditions: When Status changes to Complete
+  actions:
+  - type: update_record
+    table: Projects
+    description: Check if all tasks complete, update project status
+    fields:
+    - Status
+    - Completion Date
+  tables_used:
+  - Tasks
+  - Projects
+  interfaces_used:
+  - Task Board
+  dependencies: []
+  notes: Uses rollup to count completed tasks
