@@ -1,5 +1,12 @@
 # Airtable Utilities Library
 
+<div align="right">
+
+![AI](https://img.shields.io/badge/AI-Templates-blueviolet)
+![License](https://img.shields.io/badge/License-MIT-green)
+
+</div>
+
 A comprehensive Python library for Airtable automation, data quality management, and base analysis. This library provides a set of reusable tools for common Airtable operations, data synchronization, and reporting.
 
 ## Features
