@@ -20,4 +20,6 @@ jobs:
       # weasyprint draws text with Pango
       - run: sudo apt-get update && sudo apt-get install -y libpango-1.0-0 libpangoft2-1.0-0
       - run: pip install -e ".[pdf]" "pytest>=7" "fpdf2>=2.8.8"
+      # The PDF tests skip themselves without Pango, so make sure it loads here
+      - run: python -c "import weasyprint"
       - run: pytest
