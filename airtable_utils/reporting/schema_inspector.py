@@ -8,7 +8,7 @@ including field mappings and linked record relationships.
 import csv
 from collections import defaultdict
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Set
+from typing import Any, Dict, List, Optional
 
 from ..core import Config, AirtableClient, setup_logging
 

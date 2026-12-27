@@ -9,7 +9,7 @@ import csv
 import json
 from collections import defaultdict
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Set
+from typing import Any, Dict, Optional
 from datetime import datetime
 
 from ..core import Config, AirtableClient, setup_logging
@@ -558,7 +558,7 @@ class TableDocumenter:
         lines.append("## Relationships")
         lines.append("")
 
-        lines.append(f"### Outbound Links (This table links TO other tables)")
+        lines.append("### Outbound Links (This table links TO other tables)")
         lines.append("")
 
         if not outbound:
@@ -571,7 +571,7 @@ class TableDocumenter:
 
         lines.append("")
 
-        lines.append(f"### Inbound Links (Other tables link TO this table)")
+        lines.append("### Inbound Links (Other tables link TO this table)")
         lines.append("")
 
         if not inbound:

@@ -23,7 +23,6 @@ Usage:
 
 import argparse
 import sys
-from pathlib import Path
 
 from ..core import Config, setup_logging
 from ..reporting import MigrationPlanGenerator
@@ -119,7 +118,7 @@ def main():
         logger.info(f"Common fields: {len(generator.common_fields)}")
         logger.info(f"Missing fields: {len(generator.missing_fields)}")
         logger.info(f"\nMigration plan saved to: {output_path}")
-        if args.pdf:
+        if args.pdf and PDF_AVAILABLE:
             logger.info(f"PDF version saved to: {pdf_path}")
         logger.info("\nNext steps:")
         logger.info("1. Review the migration plan with stakeholders")

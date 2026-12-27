@@ -190,6 +190,7 @@ class CSVUploader:
             if dry_run:
                 action = "update" if unique_value else "create"
                 logger.info(f"[DRY RUN] Would {action}: {unique_value or 'new record'}")
+                stats["created" if not unique_value else "updated"] += 1
                 continue
 
             try:

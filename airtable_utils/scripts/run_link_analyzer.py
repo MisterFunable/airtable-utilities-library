@@ -60,7 +60,7 @@ Examples:
 
         if args.output:
             usage_path, duplicates_path, unused_path = analyzer.save_report(args.output)
-            print(f"\nReports saved:")
+            print("\nReports saved:")
             print(f"  - Usage: {usage_path}")
             print(f"  - Duplicates: {duplicates_path}")
             print(f"  - Unused: {unused_path}")

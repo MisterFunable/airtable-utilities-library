@@ -213,7 +213,7 @@ class AutomationDocumenter:
                     validation["invalid_tables"].append({
                         "automation": name,
                         "table": action_table,
-                        "issue": f"Action table does not exist"
+                        "issue": "Action table does not exist"
                     })
 
         self._validation_results = validation

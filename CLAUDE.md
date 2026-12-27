@@ -346,18 +346,18 @@ The package uses setuptools with:
 - **Version**: Defined in `setup.py` (currently 1.0.0)
 - **Entry points**: CLI commands installed as executables
 - **Extras**: `[pdf]` for PDF support, `[dev]` for development tools
-- **Python requirement**: >=3.8
+- **Python requirement**: >=3.10
 
 ## Testing Notes
 
 - Tests use pytest framework
-- No test files currently exist in repository (opportunity for contribution)
+- Tests live in `tests/` and use the in-memory `FakeAirtable` from `tests/conftest.py`
 - All modules have comprehensive error handling and logging
 - Use `dry_run=True` extensively for manual testing before applying changes
 
 ## Code Style
 
-- Python 3.8+ with type hints
+- Python 3.10+ with type hints
 - Black formatter for consistency
 - Flake8 for linting
 - Docstrings follow NumPy style

@@ -11,7 +11,6 @@ Usage:
     python airtable_utils/examples/generate_reports.py
 """
 
-from pathlib import Path
 from airtable_utils import (
     ActionPlanGenerator,
     MigrationPlanGenerator,

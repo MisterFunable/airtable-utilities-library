@@ -96,7 +96,7 @@ def main():
         logger.info("SUMMARY")
         logger.info("=" * 80)
         logger.info(f"Action plan saved to: {output_path}")
-        if args.pdf:
+        if args.pdf and PDF_AVAILABLE:
             logger.info(f"PDF version saved to: {pdf_path}")
         logger.info("\nNext steps:")
         logger.info("1. Review the action plan")

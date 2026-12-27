@@ -19,7 +19,7 @@ setup(
     author_email="your.email@example.com",
     url="https://github.com/yourusername/airtable_utils",
     packages=find_packages(include=["airtable_utils", "airtable_utils.*"]),
-    python_requires=">=3.8",
+    python_requires=">=3.10",
     install_requires=[
         "pyairtable>=2.1.0",
         "python-dotenv>=0.19.0",
@@ -48,8 +48,6 @@ setup(
         "Development Status :: 4 - Beta",
         "Intended Audience :: Developers",
         "Programming Language :: Python :: 3",
-        "Programming Language :: Python :: 3.8",
-        "Programming Language :: Python :: 3.9",
         "Programming Language :: Python :: 3.10",
         "Programming Language :: Python :: 3.11",
         "Programming Language :: Python :: 3.12",

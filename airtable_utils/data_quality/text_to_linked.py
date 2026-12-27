@@ -5,7 +5,7 @@ Converts text references in one field into linked records,
 creating new records in the target table if they don't exist.
 """
 
-from typing import Dict, List, Optional
+from typing import Dict, Optional
 
 from ..core import Config, AirtableClient, setup_logging
 from ..core.utils import parse_multi_value
@@ -134,13 +134,15 @@ class TextToLinkedConverter:
         if not references:
             return False
 
-        linked_ids = []
+        # Airtable replaces the whole field, so keep the links already there
+        existing_ids = fields.get(self.linked_field) or []
+        linked_ids = list(existing_ids)
         for ref in references:
             linked_id = self.get_or_create_linked_record(ref, dry_run)
-            if linked_id:
+            if linked_id and linked_id not in linked_ids:
                 linked_ids.append(linked_id)
 
-        if not linked_ids:
+        if linked_ids == existing_ids:
             return False
 
         if dry_run:

@@ -6,7 +6,7 @@ updating linked records to point to the canonical record.
 """
 
 from collections import defaultdict
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Set, Tuple
 
 from ..core import Config, AirtableClient, setup_logging
 
@@ -45,6 +45,7 @@ class Deduplicator:
         self.table_name = table_name
         self.unique_field = unique_field
         self.linked_tables: List[Tuple[str, str]] = []
+        self._still_linked: Set[str] = set()
 
         self.airtable = AirtableClient(
             self.config.airtable_api_key,
@@ -122,10 +123,9 @@ class Deduplicator:
 
                 for link_id in linked:
                     if link_id in duplicate_ids:
-                        if canonical_id not in new_linked_ids:
-                            new_linked_ids.append(canonical_id)
+                        link_id = canonical_id
                         needs_update = True
-                    else:
+                    if link_id not in new_linked_ids:
                         new_linked_ids.append(link_id)
 
                 if needs_update:
@@ -141,6 +141,12 @@ class Deduplicator:
                             logger.info(f"Updated {table_name} record {record_id}")
                         except Exception as e:
                             logger.error(f"Failed to update {table_name} record {record_id}: {e}")
+                            # The link still points at a duplicate, so that
+                            # duplicate must not be deleted
+                            self._still_linked.update(
+                                i for i in linked if i in duplicate_ids
+                            )
+                            continue
                     updates_count += 1
 
         return updates_count
@@ -163,6 +169,9 @@ class Deduplicator:
         deleted_count = 0
 
         for dup_id in duplicate_ids:
+            if dup_id in self._still_linked:
+                logger.warning(f"Keeping {dup_id}: a link to it could not be updated")
+                continue
             if dry_run:
                 logger.info(f"[DRY RUN] Would delete record {dup_id}")
             else:

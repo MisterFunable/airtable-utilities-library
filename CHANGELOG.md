@@ -5,6 +5,24 @@ All notable changes to the airtable_utils project will be documented in this fil
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Tests for the core, data quality, sync and reporting modules (`make test`). They use an in-memory Airtable, so they need no account.
+- `AirtableClient.get_table_schema()`
+
+### Fixed
+
+- `airtable-migration-plan` always failed, because it used client methods that did not exist
+- `Deduplicator` deleted a duplicate even when a link to it could not be moved, which lost the link
+- `TextToLinkedConverter` removed links that were already in the field
+- `find_record_by_field()` and `upsert_record()` failed for values with an apostrophe
+- `LinkAnalyzer` stopped when one of several duplicate link fields could not be read
+- `--pdf` ended with an error when weasyprint is not installed
+- The package now asks for Python 3.10, which the current pyairtable needs
+- `CSVUploader.upload_rows()` now counts rows in a dry run
+
 ## [2.0.0] - 2026-01-19
 
 ### 🚨 BREAKING CHANGES

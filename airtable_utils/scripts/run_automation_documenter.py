@@ -127,7 +127,7 @@ Examples:
 
         # Generate markdown
         if args.output:
-            print(f"Generating documentation...")
+            print("Generating documentation...")
             doc_path = documenter.generate_markdown(args.output)
             print(f"Documentation saved to: {doc_path}")
 

@@ -180,8 +180,9 @@ class LinkAnalyzer:
                         "field_count": len(fields),
                         "usage_stats": {
                             f["field_name"]: {
-                                "records_with_links": f["usage"]["records_with_links"],
-                                "usage_percentage": f["usage"]["usage_percentage"]
+                                # A field that could not be read has no counts
+                                "records_with_links": f["usage"].get("records_with_links", "N/A"),
+                                "usage_percentage": f["usage"].get("usage_percentage", "N/A")
                             }
                             for f in fields
                         }
@@ -420,7 +421,7 @@ class LinkAnalyzer:
             for dup in self._duplicates:
                 print(f"  {dup['source_table']} → {dup['target_table']}")
                 print(f"    Duplicate fields: {', '.join(dup['duplicate_fields'])}")
-                print(f"    Usage statistics:")
+                print("    Usage statistics:")
                 for field_name, stats in dup["usage_stats"].items():
                     print(f"      - {field_name}: {stats['records_with_links']} records "
                           f"({stats['usage_percentage']}%)")
@@ -437,7 +438,7 @@ class LinkAnalyzer:
                 print(f"  {unused['table_name']}.{unused['field_name']}")
                 print(f"    Links to: {unused['linked_table']}")
                 print(f"    Total records in table: {unused['total_records']}")
-                print(f"    Records with links: 0 (0%)\n")
+                print("    Records with links: 0 (0%)\n")
         else:
             print("  No unused link fields found.\n")
 

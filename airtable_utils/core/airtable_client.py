@@ -52,6 +52,25 @@ class AirtableClient:
             self._tables_cache[table_name] = self.base.table(table_name)
         return self._tables_cache[table_name]
 
+    def get_table_schema(self, table_name: str) -> Dict[str, Any]:
+        """
+        Get a table's fields.
+
+        Args:
+            table_name: Name of the table
+
+        Returns:
+            Dictionary with the table's id, name and fields (id, name, type)
+        """
+        schema = self.get_table(table_name).schema()
+        return {
+            "id": schema.id,
+            "name": schema.name,
+            "fields": [
+                {"id": f.id, "name": f.name, "type": f.type} for f in schema.fields
+            ],
+        }
+
     def get_all_records(
         self,
         table_name: str,
@@ -150,7 +169,9 @@ class AirtableClient:
         Returns:
             Record dictionary if found, None otherwise
         """
-        formula = f"{{{field_name}}} = '{field_value}'"
+        # Escape quotes, or a value such as O'Brien makes an invalid formula
+        escaped = str(field_value).replace("\\", "\\\\").replace("'", "\\'")
+        formula = f"{{{field_name}}} = '{escaped}'"
         records = self.get_all_records(table_name, formula=formula)
         return records[0] if records else None
 
