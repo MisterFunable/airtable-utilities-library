@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Tests for the core, data quality, sync and reporting modules (`make test`). They use an in-memory Airtable, so they need no account.
 - `AirtableClient.get_table_schema()`
 
+### Security
+
+- PDF reports no longer load files or web addresses named in the report. Text typed into Airtable could use this to put a local file into the PDF. Images must now be embedded as `data:` addresses
+- Raised the minimum versions of requests, python-dotenv, markdown, weasyprint and fpdf2 past their known vulnerabilities
+
 ### Fixed
 
 - `airtable-migration-plan` always failed, because it used client methods that did not exist

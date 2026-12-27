@@ -158,6 +158,18 @@ em {
 """
 
 
+def _embedded_only():
+    """
+    Build a fetcher that loads data: addresses and refuses all others.
+
+    Reports contain text typed into Airtable, and Markdown passes HTML through.
+    Without this, a table name such as <img src="file:///..."> could put a
+    local file, or an answer from the local network, into the PDF.
+    """
+    from weasyprint.urls import URLFetcher
+    return URLFetcher(allowed_protocols={"data"})
+
+
 class MarkdownToPDFConverter:
     """
     Converts markdown files to PDF format using weasyprint.
@@ -167,7 +179,7 @@ class MarkdownToPDFConverter:
     - Bold and italic text rendering
     - Clickable links
     - Professional formatting
-    - Image support
+    - Embedded (data:) images; files and web addresses are not loaded
 
     Usage:
         converter = MarkdownToPDFConverter()
@@ -271,7 +283,7 @@ class MarkdownToPDFConverter:
 """
 
         # Generate PDF using weasyprint
-        HTML(string=full_html).write_pdf(str(output_file))
+        HTML(string=full_html, url_fetcher=_embedded_only()).write_pdf(str(output_file))
 
         logger.info(f"✓ PDF generated: {output_file}")
         return str(output_file)

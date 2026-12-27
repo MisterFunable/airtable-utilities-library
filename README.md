@@ -472,11 +472,11 @@ airtable_utils/
 ## Dependencies
 
 - `pyairtable>=2.1.0` - Airtable API client
-- `python-dotenv>=0.19.0` - Environment variable management
-- `requests>=2.28.0` - HTTP requests
+- `python-dotenv>=1.2.2` - Environment variable management
+- `requests>=2.33.0` - HTTP requests
 - `pyyaml>=6.0` - YAML parsing (for automation config)
-- `weasyprint>=60.0` - PDF generation (optional)
-- `markdown>=3.5` - Markdown to HTML conversion (optional)
+- `weasyprint>=70.0` - PDF generation (optional)
+- `markdown>=3.8.1` - Markdown to HTML conversion (optional)
 
 ## License
 

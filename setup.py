@@ -6,7 +6,7 @@ from setuptools import setup, find_packages
 from pathlib import Path
 
 # Read README for long description
-readme_file = Path(__file__).parent / "airtable_utils" / "README.md"
+readme_file = Path(__file__).parent / "README.md"
 long_description = readme_file.read_text(encoding="utf-8") if readme_file.exists() else ""
 
 setup(
@@ -15,20 +15,20 @@ setup(
     description="Comprehensive Python library for Airtable automation, data quality, and base analysis",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    author="Your Name",
-    author_email="your.email@example.com",
-    url="https://github.com/yourusername/airtable_utils",
+    author="Mister Funable",
+    url="https://github.com/MisterFunable/airtable-utilities-library",
+    license="MIT",
     packages=find_packages(include=["airtable_utils", "airtable_utils.*"]),
     python_requires=">=3.10",
     install_requires=[
         "pyairtable>=2.1.0",
-        "python-dotenv>=0.19.0",
-        "requests>=2.28.0",
+        "python-dotenv>=1.2.2",
+        "requests>=2.33.0",
         "pyyaml>=6.0",
-        "markdown>=3.5",
+        "markdown>=3.8.1",
     ],
     extras_require={
-        "pdf": ["weasyprint>=60.0"],
+        "pdf": ["weasyprint>=70.0"],
         "dev": ["pytest>=7.0.0", "black>=22.0.0", "flake8>=4.0.0"],
     },
     entry_points={
